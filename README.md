@@ -47,10 +47,21 @@ The project is split across three sheets: the root sheet (microcontroller, level
 ![Screenshot of PCB in KiCad](assets/readme/bolide-pcb.png)
 
 ## Firmware 
-The QMK firmware the keyboard microcontroller must be flashed with includes the matrix, encoder, and RGB matrix settings for the RP2040. Some notable firmware features are:
+The [QMK firmware](https://docs.qmk.fm/) the keyboard microcontroller must be flashed with (through USB-C) includes the matrix, encoder, and RGB matrix settings for the RP2040. Some notable firmware features of the pre-compiled `.uf2` file are:
 - Each function (F1, F2, etc) does not have its own button. Rather, each function can be accessed through the number row while holding down the `fn` key.
 - The spare macro key switches through backlighting animations (normal press goes to next and shift goes back) and pressing it while on the `fn` setting changes the LED color.
 - This keyboard uses the Grave Escape, so a plain press acts as the escape key, pressing shift inputs `~` and pressing it while on the `fn` setting inputs the backtick `.
+
+### Flashing the Firmware
+
+**Method 1: Flashing  `bolide65_default.uf2` File (Recommended)**
+
+1. **Download the firmware:** You can find the firmware file in the `production` folder of this repository. 
+2. **Enter Bootloader Mode:** Press and hold the **`BOOT`** button on the Waveshare RP2040-Zero while plugging the USB cable into your computer, then release the button. *(Alternatively, hold `BOOT`, tap `RESET`, and release `BOOT`).*
+3. **Copy the file:** Your computer will recognize the board as a removable USB drive named **`RPI-RP2`**. Drag and drop your `bolide65_default.uf2` file onto the `RPI-RP2` drive.
+4. **Done!** Once the file finishes copying, the drive will automatically disconnect and the keyboard will reboot with the new firmware!
+
+VIA support is planned for future renditions!
 
 ## CAD
 
